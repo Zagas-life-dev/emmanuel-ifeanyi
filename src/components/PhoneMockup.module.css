@@ -1,0 +1,459 @@
+.scene {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+}
+.phone {
+  position: relative;
+  width: 280px;
+  height: 580px;
+  background: #1a1a1a;
+  border-radius: 40px;
+  border: 12px solid #222;
+  box-shadow: 0 50px 100px -20px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+  transition: transform 0.6s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+.phone::before {
+  content: '';
+  position: absolute;
+  inset: -120px;
+  background: radial-gradient(circle at top, var(--color-top, rgba(230, 57, 70, 0.3)), transparent 85%),
+              radial-gradient(circle at bottom, var(--color-bottom, rgba(69, 123, 157, 0.3)), transparent 85%),
+              radial-gradient(circle at left, var(--color-left, rgba(168, 218, 220, 0.3)), transparent 85%),
+              radial-gradient(circle at right, var(--color-right, rgba(29, 53, 87, 0.3)), transparent 85%);
+  filter: blur(140px);
+  opacity: 0.5;
+  z-index: -1;
+  border-radius: 120px;
+  transition: opacity 1s ease;
+  animation: ambientPulsePhone 12s infinite alternate ease-in-out;
+}
+
+@keyframes ambientPulsePhone {
+  0% { transform: scale(1); filter: blur(140px); }
+  100% { transform: scale(1.4); filter: blur(180px); }
+}
+
+.container:hover .phone::before {
+  opacity: 0.8;
+  filter: blur(160px);
+}
+.phoneNotch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 26px;
+  background: #111;
+  border-radius: 0 0 16px 16px;
+  z-index: 10;
+}
+.phoneNotchCam {
+  width: 8px;
+  height: 8px;
+  background: #222;
+  border-radius: 50%;
+  position: absolute;
+  top: 8px;
+  right: 18px;
+}
+.phoneNotchPill {
+  width: 40px;
+  height: 4px;
+  background: #1a1a1a;
+  border-radius: 2px;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.phoneSideBtn {
+  position: absolute;
+  right: -4px;
+  top: 120px;
+  width: 4px;
+  height: 32px;
+  background: #222;
+  border-radius: 0 2px 2px 0;
+}
+.phoneSideBtn2 {
+  position: absolute;
+  right: -4px;
+  top: 164px;
+  width: 4px;
+  height: 24px;
+  background: #222;
+  border-radius: 0 2px 2px 0;
+}
+.phoneVol1 {
+  position: absolute;
+  left: -4px;
+  top: 110px;
+  width: 4px;
+  height: 20px;
+  background: #222;
+  border-radius: 2px 0 0 2px;
+}
+.phoneVol2 {
+  position: absolute;
+  left: -4px;
+  top: 140px;
+  width: 4px;
+  height: 20px;
+  background: #222;
+  border-radius: 2px 0 0 2px;
+}
+.phoneScreen {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  margin-top: 26px;
+}
+.statusBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 20px 4px;
+  background: #000;
+}
+.statusTime {
+  color: #fff;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+}
+.statusIcons {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.statusIcons svg {
+  width: 12px;
+  height: 12px;
+  fill: #fff;
+}
+.tiktokBar {
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 0 4px;
+  background: #000;
+  border-bottom: 0.5px solid #1a1a1a;
+  z-index: 5;
+}
+.tiktokTab {
+  color: #888;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+.tiktokTab.active {
+  color: #fff;
+  border-bottom: 1.5px solid #fff;
+  padding-bottom: 2px;
+}
+.videoViewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+.videoSlide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.videoElement {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.videoOverlay {
+  position: relative;
+  z-index: 2;
+  padding: 12px 10px 10px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+}
+.videoUser {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.videoAvatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #E63946;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 12px;
+  color: #fff;
+  border: 1.5px solid #fff;
+  flex-shrink: 0;
+}
+.videoUsername {
+  color: #fff;
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+}
+.videoFollow {
+  color: #E63946;
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  margin-left: 4px;
+}
+.videoCaption {
+  color: #f0f0f0;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  line-height: 1.4;
+  margin-bottom: 6px;
+  opacity: 0.9;
+}
+.videoTags {
+  color: #E63946;
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+}
+.videoProgress {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.videoProgressFill {
+  height: 100%;
+  background: #E63946;
+  border-radius: 1px;
+  transition: width 0.1s linear;
+}
+.rightActions {
+  position: absolute;
+  right: 8px;
+  bottom: 60px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.actionBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.actionIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.actionIcon svg {
+  width: 16px;
+  height: 16px;
+  fill: #fff;
+}
+.actionCount {
+  color: #fff;
+  font-family: 'Jost', sans-serif;
+  font-size: 9px;
+  opacity: 0.8;
+}
+.musicDisc {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #222;
+  border: 2px solid #444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: spin 3s linear infinite;
+}
+.musicDiscInner {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #E63946;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.bottomNav {
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 0 8px;
+  background: #000;
+  border-top: 0.5px solid #1a1a1a;
+  z-index: 5;
+}
+.navItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.navItem svg {
+  width: 18px;
+  height: 18px;
+  fill: #888;
+}
+.navItem.active svg {
+  fill: #fff;
+}
+.navItem span {
+  font-family: 'Jost', sans-serif;
+  font-size: 8px;
+  color: #888;
+}
+.navItem.active span {
+  color: #fff;
+}
+.navPlus {
+  width: 36px;
+  height: 22px;
+  background: #fff;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.navPlus::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 0;
+  width: 8px;
+  height: 22px;
+  background: #E63946;
+  border-radius: 6px 0 0 6px;
+}
+.navPlus::after {
+  content: '';
+  position: absolute;
+  right: -8px;
+  top: 0;
+  width: 8px;
+  height: 22px;
+  background: #1DA1F2;
+  border-radius: 0 6px 6px 0;
+}
+.navPlusIcon {
+  color: #000;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 1;
+}
+.container {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.sideInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+.nowPlayingLabel {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.nowPlayingTitle {
+  font-family: var(--font-bebas);
+  font-size: 24px;
+  color: var(--accent-color);
+  letter-spacing: 1px;
+}
+.upNext {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  margin-top: 4px;
+}
+.sideCard {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 12px 14px;
+  width: 160px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.sideCard:hover {
+  background: #222;
+}
+.sideCard.active {
+  border-color: var(--accent-color);
+  background: #111;
+}
+.sideCardNum {
+  font-family: var(--font-bebas);
+  font-size: 12px;
+  color: var(--accent-color);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.sideCardTitle {
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  color: var(--text-color);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+.sideCardSub {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+}
+.sideCardDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  display: inline-block;
+  margin-right: 6px;
+}
+@media (max-width: 1024px) {
+  .container {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .sideInfo {
+    display: none;
+  }
+}

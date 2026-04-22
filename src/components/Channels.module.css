@@ -1,0 +1,72 @@
+.channelsWrapper {
+  padding: 40px 0;
+  border-bottom: 0.5px solid var(--border-color);
+  overflow: hidden;
+  position: relative;
+  background: var(--bg-color);
+  margin-bottom: 80px;
+}
+
+.label {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 32px;
+}
+
+.marquee {
+  display: flex;
+  white-space: nowrap;
+  width: max-content;
+  animation: scroll 30s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+.marqueeContent {
+  display: flex;
+  gap: 80px;
+  padding-right: 80px; /* same as gap for seamless loop */
+  align-items: center;
+}
+
+.channel {
+  font-family: var(--font-bebas);
+  font-size: 36px;
+  color: rgba(240, 237, 232, 0.3);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.channel:hover {
+  color: var(--text-color);
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .channelsWrapper {
+    margin-bottom: 60px;
+  }
+  .channel {
+    font-size: 28px;
+  }
+  .marqueeContent {
+    gap: 40px;
+    padding-right: 40px;
+  }
+}

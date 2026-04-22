@@ -1,0 +1,126 @@
+.heroContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 120px 40px 80px;
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 40px;
+}
+
+.heroLeft {
+  flex: 1;
+  max-width: 600px;
+}
+
+.heroRight {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.tag {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 24px;
+  display: block;
+}
+
+.name {
+  font-family: var(--font-bebas);
+  font-size: clamp(64px, 10vw, 120px);
+  line-height: 0.85;
+  color: var(--text-color);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.name span {
+  color: var(--accent-color);
+}
+
+.sub {
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-top: 32px;
+  max-width: 420px;
+  line-height: 1.8;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 48px;
+  padding: 16px 36px;
+  border: 1px solid var(--accent-color);
+  background: transparent;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--accent-color);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s ease;
+  z-index: -1;
+}
+
+.cta:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.cta:hover {
+  color: var(--bg-color);
+}
+
+.ctaIcon {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.3s ease;
+}
+
+.cta:hover .ctaIcon {
+  transform: translateX(4px);
+}
+
+.reelBar {
+  background: var(--accent-color);
+  height: 2px;
+  width: 60px;
+  margin: 0 40px 60px;
+}
+
+@media (max-width: 1024px) {
+  .heroContainer {
+    flex-direction: column;
+    padding: 80px 20px 60px;
+  }
+  .heroRight {
+    justify-content: center;
+    width: 100%;
+    margin-top: 40px;
+  }
+  .reelBar {
+    margin: 0 20px 40px;
+  }
+}
